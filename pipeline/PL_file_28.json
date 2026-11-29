@@ -21,7 +21,7 @@
 							"type": "AzureBlobFSReadSettings",
 							"recursive": true,
 							"wildcardFolderPath": "source_file",
-							"wildcardFileName": "a*.txt",
+							"wildcardFileName": "b*.txt",
 							"deleteFilesAfterCompletion": false
 						},
 						"formatSettings": {
@@ -39,12 +39,15 @@
 				"inputs": [
 					{
 						"referenceName": "DS_file_28",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"container_name": "container"
+						}
 					}
 				],
 				"outputs": [
 					{
-						"referenceName": "DS_file_28",
+						"referenceName": "DS_file_target_28",
 						"type": "DatasetReference"
 					}
 				]
