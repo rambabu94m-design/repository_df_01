@@ -86,7 +86,12 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
-						"status": "success"
+						"table_name": {
+							"value": "@pipeline().parameters.table_name",
+							"type": "Expression"
+						},
+						"status": "success",
+						"email_recipient": "rambabu94m@gmail.com"
 					}
 				}
 			},
@@ -112,7 +117,12 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
-						"status": "failure"
+						"table_name": {
+							"value": "@pipeline().parameters.table_name",
+							"type": "Expression"
+						},
+						"status": "failure",
+						"email_recipient": "rambabu94m@gmail.com"
 					}
 				}
 			}
