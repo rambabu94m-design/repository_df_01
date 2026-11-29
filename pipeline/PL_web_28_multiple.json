@@ -106,7 +106,7 @@
 				"type": "string"
 			},
 			"Table_status": {
-				"type": "string"
+				"type": "array"
 			}
 		},
 		"variables": {
