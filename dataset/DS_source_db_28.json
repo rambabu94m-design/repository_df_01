@@ -5,15 +5,6 @@
 			"referenceName": "LS_source_db_28",
 			"type": "LinkedServiceReference"
 		},
-		"parameters": {
-			"schema": {
-				"type": "string"
-			},
-			"table_name": {
-				"type": "string",
-				"defaultValue": "employee"
-			}
-		},
 		"annotations": [],
 		"type": "AzureSqlTable",
 		"schema": [],
