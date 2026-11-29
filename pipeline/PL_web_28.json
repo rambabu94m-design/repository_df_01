@@ -95,7 +95,7 @@
 				"typeProperties": {
 					"variableName": "email body variable",
 					"value": {
-						"value": "The table @{pipeline().parameters.table_name} has been ingested successfully",
+						"value": "The table @{pipeline().parameters.table_name} has been completed and status is @{pipeline().parameters.status}",
 						"type": "Expression"
 					}
 				}
