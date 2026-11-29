@@ -157,9 +157,6 @@
 			"append variable for mail": {
 				"type": "Array"
 			},
-			"append variable": {
-				"type": "Array"
-			},
 			"Table_status": {
 				"type": "Array"
 			}
