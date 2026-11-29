@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"folderPath": "target_file",
+				"folderPath": "source_file",
 				"fileSystem": "container"
 			}
 		}
