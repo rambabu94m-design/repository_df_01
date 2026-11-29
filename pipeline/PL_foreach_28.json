@@ -56,7 +56,7 @@
 							],
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "append variable for mail",
+								"variableName": "append variable",
 								"value": {
 									"value": "@{item().table_name}-success",
 									"type": "Expression"
@@ -76,7 +76,7 @@
 							],
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "append variable for mail",
+								"variableName": "append variable",
 								"value": {
 									"value": "@{item().table_name}-Failure",
 									"type": "Expression"
@@ -155,6 +155,9 @@
 		],
 		"variables": {
 			"append variable for mail": {
+				"type": "Array"
+			},
+			"append variable": {
 				"type": "Array"
 			}
 		},
