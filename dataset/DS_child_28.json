@@ -11,9 +11,6 @@
 			},
 			"folder_child": {
 				"type": "string"
-			},
-			"file_name": {
-				"type": "string"
 			}
 		},
 		"annotations": [],
