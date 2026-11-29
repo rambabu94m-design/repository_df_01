@@ -42,6 +42,46 @@
 									}
 								}
 							}
+						},
+						{
+							"name": "Append variable for success",
+							"type": "AppendVariable",
+							"dependsOn": [
+								{
+									"activity": "Execute Pipeline",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "append variable for mail",
+								"value": {
+									"value": "@{item().table_name}-success",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "Append variable for failure",
+							"type": "AppendVariable",
+							"dependsOn": [
+								{
+									"activity": "Execute Pipeline",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "append variable for mail",
+								"value": {
+									"value": "@{item().table_name}-Failure",
+									"type": "Expression"
+								}
+							}
 						}
 					]
 				}
@@ -78,8 +118,46 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "Execute Pipeline ",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "ForEach",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_web_28_multiple",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"email_recipient": {
+							"value": "@pipeline().globalParameters.email_recepient",
+							"type": "Expression"
+						},
+						"Table_status": {
+							"value": "@variables('append variable for mail')",
+							"type": "Expression"
+						}
+					}
+				}
 			}
 		],
+		"variables": {
+			"append variable for mail": {
+				"type": "Array"
+			}
+		},
 		"annotations": []
 	}
 }

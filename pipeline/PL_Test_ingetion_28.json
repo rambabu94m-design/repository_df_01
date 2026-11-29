@@ -5,14 +5,9 @@
 			{
 				"name": "Execute Pipeline success",
 				"type": "ExecutePipeline",
-				"dependsOn": [
-					{
-						"activity": "If Condition to check count of records",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [],
 				"policy": {
 					"secureInput": false
 				},
@@ -24,11 +19,6 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
-						"table_name": {
-							"value": "@pipeline().parameters.table_name",
-							"type": "Expression"
-						},
-						"status": "success",
 						"email_recipient": "rambabu94m@gmail.com"
 					}
 				}
@@ -36,14 +26,9 @@
 			{
 				"name": "Execute Pipeline failure",
 				"type": "ExecutePipeline",
-				"dependsOn": [
-					{
-						"activity": "If Condition to check count of records",
-						"dependencyConditions": [
-							"Failed"
-						]
-					}
-				],
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [],
 				"policy": {
 					"secureInput": false
 				},
@@ -55,11 +40,6 @@
 					},
 					"waitOnCompletion": true,
 					"parameters": {
-						"table_name": {
-							"value": "@pipeline().parameters.table_name",
-							"type": "Expression"
-						},
-						"status": "failure",
 						"email_recipient": "rambabu94m@gmail.com"
 					}
 				}
