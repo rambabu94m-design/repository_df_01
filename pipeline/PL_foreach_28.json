@@ -146,7 +146,7 @@
 							"type": "Expression"
 						},
 						"Table_status": {
-							"value": "@variables('append variable for mail')",
+							"value": "@variables('Table_status')",
 							"type": "Expression"
 						}
 					}
