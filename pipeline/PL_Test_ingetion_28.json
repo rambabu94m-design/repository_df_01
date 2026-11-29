@@ -5,6 +5,8 @@
 			{
 				"name": "Copy data",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -67,6 +69,8 @@
 			{
 				"name": "Execute Pipeline success",
 				"type": "ExecutePipeline",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Copy data",
@@ -98,6 +102,8 @@
 			{
 				"name": "Execute Pipeline failure",
 				"type": "ExecutePipeline",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Copy data",
@@ -125,12 +131,39 @@
 						"email_recipient": "rambabu94m@gmail.com"
 					}
 				}
+			},
+			{
+				"name": "get list of tables",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "select * from Metadata",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "DS_source_db_28",
+						"type": "DatasetReference"
+					}
+				}
 			}
 		],
 		"parameters": {
 			"table_name": {
-				"type": "string",
-				"defaultValue": "employee"
+				"type": "string"
 			}
 		},
 		"annotations": []
