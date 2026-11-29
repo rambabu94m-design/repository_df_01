@@ -16,7 +16,7 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"folderPath": {
-					"value": "@dataset().table_name",
+					"value": "@concat(dataset().table_name,utcNow())",
 					"type": "Expression"
 				},
 				"fileSystem": "container"
