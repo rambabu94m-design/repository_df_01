@@ -120,7 +120,7 @@
 				}
 			},
 			{
-				"name": "Execute Pipeline ",
+				"name": "final mail",
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
