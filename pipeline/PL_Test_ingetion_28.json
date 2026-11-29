@@ -50,10 +50,7 @@
 				"inputs": [
 					{
 						"referenceName": "DS_source_db_28",
-						"type": "DatasetReference",
-						"parameters": {
-							"schema": "dbo"
-						}
+						"type": "DatasetReference"
 					}
 				],
 				"outputs": [
@@ -148,7 +145,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select * from Metadata",
+							"value": "select date_modified from Metadata where table_name='@{pipeline().parameters.table_name}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -163,7 +160,8 @@
 		],
 		"parameters": {
 			"table_name": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "employee"
 			}
 		},
 		"annotations": []
